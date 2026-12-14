@@ -41,7 +41,7 @@
     <string name="btn_start">Pradėti</string>
     <string name="btn_stop">Sustabdyti</string>
     <string name="back_hint">Norėdami išeiti, spauskite Atgal</string>
-    <string name="no_permission">Telefonui rasti reikia vietos leidimo.</string>
+    <string name="no_permission">Telefonui rasti reikia leidimo: „Netoliese esantys įrenginiai“ (Android 12 ir senesniuose – vietos).</string>
     <string name="failed">Nepavyko (kodas %1$d)</string>
     <string name="unsupported">Šis TV neturi Wi-Fi Direct</string>
 </resources>

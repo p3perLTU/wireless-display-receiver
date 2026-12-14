@@ -81,11 +81,12 @@ adb install -r build\displayreceiver.apk
 ```
 
 `build.ps1` needs JDK 17 and the Android SDK (platform 34, build-tools 34.0.0); it makes its own signing
-key the first time. If the TV shows no permission dialog, grant the location permission (Wi-Fi Direct
-events are only delivered to apps that hold it):
+key the first time. If the TV shows no permission dialog, grant the permission yourself (Wi-Fi Direct
+needs it): location on Android 12 and older, nearby devices on Android 13 and newer:
 
 ```powershell
 adb shell pm grant lt.tvcast.displayreceiver android.permission.ACCESS_FINE_LOCATION
+adb shell pm grant lt.tvcast.displayreceiver android.permission.NEARBY_WIFI_DEVICES   # Android 13+
 ```
 
 ## ▶️ Using it

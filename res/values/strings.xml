@@ -41,7 +41,7 @@
     <string name="btn_start">Start</string>
     <string name="btn_stop">Stop</string>
     <string name="back_hint">Press Back to exit</string>
-    <string name="no_permission">Location permission is needed to find your phone.</string>
+    <string name="no_permission">Permission is needed to find your phone: Nearby devices (Location on Android 12 and older).</string>
     <string name="failed">Failed (code %1$d)</string>
     <string name="unsupported">This TV has no Wi-Fi Direct</string>
 </resources>

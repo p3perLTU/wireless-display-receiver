@@ -558,8 +558,12 @@ public class MainActivity extends Activity {
 
     private void start() {
         if (!wifiPrepared) return;
-        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[] { Manifest.permission.ACCESS_FINE_LOCATION }, REQ_LOCATION);
+        // Wi-Fi Direct needs "nearby devices" from Android 13 and location before that; without it
+        // discoverPeers only fails with a generic "code 0"
+        String needed = android.os.Build.VERSION.SDK_INT >= 33
+                ? Manifest.permission.NEARBY_WIFI_DEVICES : Manifest.permission.ACCESS_FINE_LOCATION;
+        if (checkSelfPermission(needed) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] { needed }, REQ_LOCATION);
             return;
         }
         if (channel == null) channel = p2p.initialize(this, getMainLooper(), null);
